@@ -1,6 +1,16 @@
 # DualSwitch v6 · Round 66
 
-DualSwitch is a user-space experiment in processing fixed-size authenticated records on a commodity CPU. The project began with a question. How much work can a desktop processor do before memory traffic, scheduling or the network stack takes over?
+**DualSwitch is an experimental protocol for sending and receiving encrypted packets.** I built it to find out how many packets an ordinary desktop CPU can check and decrypt every second. My test machine is a six-core Intel Core i5-11400F with two mismatched sticks of DDR4.
+
+## What does DualSwitch actually do?
+
+Imagine you send a message saying “add one point to my score.” Someone records the encrypted packet and sends an identical copy a second later. The copy is genuine, right down to the last byte. Should you get two points?
+
+That’s where replay protection comes in. DualSwitch keeps track of which packets it has already accepted in each session. Even if both copies arrive at the same time, only one can get through.
+
+The part that got me hooked was figuring out how much work the CPU could skip. If someone changes the contents of a packet, can we catch it before we spend time decrypting it? DualSwitch uses two authentication checks to reject invalid packets early. Anything that passes still has to go through authenticated decryption and the replay check.
+
+I wrote implementations in C, Go, Python and Rust so I could test whether a packet sent by one could be read by the others. All 16 sender and receiver combinations passed the [interoperability tests](docs/measurements.md#interoperability).
 
 [The story behind DualSwitch](docs/About_this_project.md) · [Hardware](docs/hardware.md) · [Measurements](docs/measurements.md) · [Build and test](BUILD_AND_TEST.md) · [Suomeksi](docs/ALOITA_FI.md)
 
@@ -44,6 +54,7 @@ Neither test measured a physical network link. [Results and limitations](docs/me
 | [evidence](evidence/) | Selected numeric results with local paths removed from launcher summaries |
 
 Read [how to contribute](CONTRIBUTING.md) and [how to report a security issue](SECURITY.md) before sharing findings.
+
 ## License
 
 Copyright © 2026 Adel Akef. DualSwitch is free software under the [GNU General Public License, version 3 only](LICENSE) (SPDX `GPL-3.0-only`). It is distributed without warranty to the extent permitted by applicable law. See the [notice](NOTICE.md) for scope and dependencies.
