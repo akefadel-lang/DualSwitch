@@ -1,0 +1,47 @@
+{
+  "format": "doublepulse-target-profile-v1",
+  "status": "development_only",
+  "architecture": "x86_64",
+  "cpu": {
+    "model": "CI/container development host; not a product target",
+    "core_count": 1,
+    "clock_min_hz": 0,
+    "clock_max_hz": 0,
+    "isa_extensions": ["scalar"]
+  },
+  "execution": {
+    "operating_system": "Linux",
+    "environment": "virtual_machine",
+    "threads_available": 1,
+    "dynamic_allocation_allowed": true
+  },
+  "memory": {
+    "available_ram_bytes": 67108864,
+    "maximum_code_size_bytes": 1048576
+  },
+  "crypto": {
+    "library": "portable scalar prefilter; OpenSSL only outside this benchmark",
+    "hardware_sha256": false,
+    "hardware_aes_gcm": false
+  },
+  "sessions": {
+    "normal": 1,
+    "maximum": 1
+  },
+  "bus": {
+    "type": "synthetic development gate",
+    "payload_bytes_per_frame": 338,
+    "peak_frames_per_second": 25000,
+    "expected_doublepulse_packets_per_second": 10000,
+    "peak_doublepulse_packets_per_second": 25000,
+    "maximum_burst_packets": 256
+  },
+  "latency": {
+    "maximum_acceptable_p99_us": 100
+  },
+  "replay": {
+    "window_size": 4096,
+    "single_owner": true
+  },
+  "required_capacity_margin": 4
+}

@@ -1,0 +1,47 @@
+
+[package]
+name = "doublepulse"
+version = "2.0.0"
+edition = "2021"
+authors = ["DualSwitch project"]
+description = "Standalone DualSwitch v6 fixed-packet transport (Rust port)"
+
+[dependencies]
+hmac = "0.12"
+sha2 = "0.10"
+hkdf = "0.12"
+subtle = "2.5"
+x25519-dalek = { version = "2", features = ["static_secrets"] }
+aes-gcm = "0.10"
+pbkdf2 = { version = "0.12", default-features = false, features = ["hmac"] }
+rand_core = { version = "0.6", features = ["std"] }
+rand = "0.8"
+
+[[bin]]
+name = "demo"
+path = "src/bin/demo.rs"
+
+[[bin]]
+name = "benchmark"
+path = "src/bin/benchmark.rs"
+
+[[bin]]
+name = "interop"
+path = "src/bin/interop.rs"
+
+[[bin]]
+name = "bench_concurrent"
+path = "src/bin/bench_concurrent.rs"
+
+[[bin]]
+name = "race_test"
+path = "src/bin/race_test.rs"
+
+
+[[bin]]
+name = "bench_overflow_lane"
+path = "src/bin/bench_overflow_lane.rs"
+
+[[bin]]
+name = "bench_full_pipeline"
+path = "src/bin/bench_full_pipeline.rs"

@@ -1,0 +1,67 @@
+{
+  "format": "doublepulse-cpu-standard-profile-v1",
+  "name": "portable_scalar",
+  "role": "portable_baseline",
+  "official_performance_profile": false,
+  "prefilter": {
+    "dual_hmac_required": true,
+    "commitment_required": true,
+    "backends": [
+      "scalar_sha256"
+    ],
+    "dispatch_order": [
+      "scalar_single"
+    ]
+  },
+  "gcm": {
+    "required": true,
+    "backends": [
+      "platform_or_library_aes256_gcm"
+    ],
+    "dispatch_order": [
+      "platform_or_library_aes256_gcm"
+    ]
+  },
+  "batching": {
+    "supported_widths": [
+      1
+    ],
+    "hot_path_width": 1
+  },
+  "gateway": {
+    "enabled": false,
+    "lockless_owned_worker": false,
+    "affinity": false,
+    "numa_aware": false,
+    "session_ownership": false,
+    "predictive_admission": false,
+    "bounded_overflow": false,
+    "ordered_reinject": false,
+    "host_health_observer": false,
+    "require_cpu_affinity": false,
+    "require_resolved_acceleration": false,
+    "startup_dispatch_report": false
+  },
+  "reporting": {
+    "required_metrics": [
+      "prefilter_scalar_mpps",
+      "prefilter_scalar_gbps",
+      "p95_ns_per_packet",
+      "p99_ns_per_packet"
+    ]
+  },
+  "invariants": {
+    "wire_bytes": 338,
+    "transport_independent": true,
+    "algorithm_locked": true,
+    "interop_languages": [
+      "c",
+      "python",
+      "go",
+      "rust"
+    ],
+    "strict_interop_pairs": 16,
+    "dual_hmac_required": true,
+    "replay_commit_after_auth": true
+  }
+}

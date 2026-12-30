@@ -1,0 +1,105 @@
+{
+  "format": "doublepulse-cpu-standard-profile-v1",
+  "name": "cpu_accelerated",
+  "role": "official_cpu_performance",
+  "official_performance_profile": true,
+  "prefilter": {
+    "dual_hmac_required": true,
+    "commitment_required": true,
+    "backends": [
+      "sha_ni_single",
+      "avx2_multibuffer",
+      "avx512_multibuffer",
+      "batch16",
+      "batch32"
+    ],
+    "dispatch_order": [
+      "batch32",
+      "batch16",
+      "sha_ni_single",
+      "scalar_single"
+    ]
+  },
+  "gcm": {
+    "required": true,
+    "backends": [
+      "vaes_vpclmul_mb16",
+      "openssl_evp_aes256_gcm"
+    ],
+    "dispatch_order": [
+      "vaes_vpclmul_mb16",
+      "openssl_evp_aes256_gcm"
+    ]
+  },
+  "batching": {
+    "supported_widths": [
+      1,
+      4,
+      8,
+      16,
+      32
+    ],
+    "hot_path_width": 32,
+    "deadline_coalescer": true,
+    "owner_scoped_staging": true,
+    "bounded_slots_per_session": true,
+    "exact_prefix_receive": true,
+    "event_loop_deadline_query": true,
+    "full_receiver_dispatch": {
+      "packets_1_to_8": "sha_ni_single_loop_or_scalar_fallback",
+      "packets_9_to_16": "batch16",
+      "packets_17_to_32": "batch32"
+    }
+  },
+  "gateway": {
+    "enabled": true,
+    "lockless_owned_worker": true,
+    "affinity": true,
+    "numa_aware": true,
+    "session_ownership": true,
+    "predictive_admission": true,
+    "bounded_overflow": true,
+    "ordered_reinject": true,
+    "host_health_observer": true,
+    "require_cpu_affinity": true,
+    "require_resolved_acceleration": true,
+    "startup_dispatch_report": true
+  },
+  "reporting": {
+    "required_metrics": [
+      "portable_scalar_mpps",
+      "portable_scalar_gbps",
+      "sha_ni_single_mpps",
+      "sha_ni_single_gbps",
+      "batch16_mpps",
+      "batch16_gbps",
+      "batch32_mpps",
+      "batch32_gbps",
+      "replay_only_ns_per_op",
+      "aes_gcm_receiver_mpps",
+      "aes_gcm_receiver_gbps",
+      "single_packet_receive_mpps",
+      "single_packet_receive_gbps",
+      "cpu_accelerated_p95_mpps_per_core",
+      "cpu_accelerated_p99_latency_ns",
+      "gateway_runtime_overhead_percent",
+      "sustained_p20_gbps",
+      "overflow_expired_jobs",
+      "overflow_dropped_jobs"
+    ]
+  },
+  "invariants": {
+    "wire_bytes": 338,
+    "transport_independent": true,
+    "algorithm_locked": true,
+    "interop_languages": [
+      "c",
+      "python",
+      "go",
+      "rust"
+    ],
+    "strict_interop_pairs": 16,
+    "dual_hmac_required": true,
+    "replay_commit_after_auth": true
+  }
+}

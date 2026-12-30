@@ -1,7 +1,7 @@
-# Security reports
+# Security reporting
 
-Please do not post suspected vulnerabilities, private data or reproduction details in a public issue.
+Treat this project as experimental. Use isolated systems and test credentials. Restrict tests to systems you own or have permission to assess.
 
-Use the repository's private vulnerability reporting feature if it is enabled. If it is unavailable, open an issue containing only a request for a private contact channel. Do not include exploit details in that issue.
+Keep suspected vulnerabilities, private keys, traces, personal paths and raw logs out of public issues. If private vulnerability reporting is enabled on the [project repository](https://github.com/akefadel-lang/DualSwitch), contact the maintainer there. Otherwise request a private contact channel without including technical details.
 
-Reports should describe the affected version, the observed behavior and the minimum steps needed to reproduce the issue. Test only systems that you own or are authorized to assess.
+In private, identify the affected revision, expected and observed behavior, and a minimal reproduction with synthetic data. Report any plaintext released before authentication or any cross-session effect.

@@ -1,0 +1,252 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://doublepulse.invalid/schemas/cpu-standard-profile-v1.json",
+  "title": "DoublePulse CPU standard profile v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "name",
+    "role",
+    "official_performance_profile",
+    "prefilter",
+    "gcm",
+    "batching",
+    "gateway",
+    "reporting",
+    "invariants"
+  ],
+  "properties": {
+    "format": {
+      "const": "doublepulse-cpu-standard-profile-v1"
+    },
+    "name": {
+      "enum": [
+        "portable_scalar",
+        "cpu_accelerated"
+      ]
+    },
+    "role": {
+      "enum": [
+        "portable_baseline",
+        "official_cpu_performance"
+      ]
+    },
+    "official_performance_profile": {
+      "type": "boolean"
+    },
+    "prefilter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dual_hmac_required",
+        "commitment_required",
+        "backends",
+        "dispatch_order"
+      ],
+      "properties": {
+        "dual_hmac_required": {
+          "const": true
+        },
+        "commitment_required": {
+          "const": true
+        },
+        "backends": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "dispatch_order": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "gcm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required",
+        "backends",
+        "dispatch_order"
+      ],
+      "properties": {
+        "required": {
+          "const": true
+        },
+        "backends": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "dispatch_order": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "batching": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "supported_widths",
+        "hot_path_width"
+      ],
+      "properties": {
+        "supported_widths": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "hot_path_width": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "gateway": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "lockless_owned_worker",
+        "affinity",
+        "numa_aware",
+        "session_ownership",
+        "predictive_admission",
+        "bounded_overflow",
+        "ordered_reinject",
+        "host_health_observer",
+        "require_cpu_affinity",
+        "require_resolved_acceleration",
+        "startup_dispatch_report"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "lockless_owned_worker": {
+          "type": "boolean"
+        },
+        "affinity": {
+          "type": "boolean"
+        },
+        "numa_aware": {
+          "type": "boolean"
+        },
+        "session_ownership": {
+          "type": "boolean"
+        },
+        "predictive_admission": {
+          "type": "boolean"
+        },
+        "bounded_overflow": {
+          "type": "boolean"
+        },
+        "ordered_reinject": {
+          "type": "boolean"
+        },
+        "host_health_observer": {
+          "type": "boolean"
+        },
+        "require_cpu_affinity": {
+          "type": "boolean"
+        },
+        "require_resolved_acceleration": {
+          "type": "boolean"
+        },
+        "startup_dispatch_report": {
+          "type": "boolean"
+        }
+      }
+    },
+    "reporting": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required_metrics"
+      ],
+      "properties": {
+        "required_metrics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "invariants": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "wire_bytes",
+        "transport_independent",
+        "algorithm_locked",
+        "interop_languages",
+        "strict_interop_pairs",
+        "dual_hmac_required",
+        "replay_commit_after_auth"
+      ],
+      "properties": {
+        "wire_bytes": {
+          "const": 338
+        },
+        "transport_independent": {
+          "const": true
+        },
+        "algorithm_locked": {
+          "const": true
+        },
+        "interop_languages": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "c"
+            },
+            {
+              "const": "python"
+            },
+            {
+              "const": "go"
+            },
+            {
+              "const": "rust"
+            }
+          ],
+          "items": false,
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "strict_interop_pairs": {
+          "const": 16
+        },
+        "dual_hmac_required": {
+          "const": true
+        },
+        "replay_commit_after_auth": {
+          "const": true
+        }
+      }
+    }
+  }
+}

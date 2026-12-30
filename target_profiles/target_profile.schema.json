@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://doublepulse.invalid/schemas/target-profile-v1.json",
+  "title": "DoublePulse target profile v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "status",
+    "architecture",
+    "cpu",
+    "execution",
+    "memory",
+    "crypto",
+    "sessions",
+    "bus",
+    "latency",
+    "replay",
+    "required_capacity_margin"
+  ],
+  "properties": {
+    "format": {"const": "doublepulse-target-profile-v1"},
+    "status": {"enum": ["template", "development_only", "approved_target"]},
+    "architecture": {"type": "string", "minLength": 1},
+    "cpu": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model", "core_count", "clock_min_hz", "clock_max_hz", "isa_extensions"],
+      "properties": {
+        "model": {"type": "string", "minLength": 1},
+        "core_count": {"type": "integer", "minimum": 1},
+        "clock_min_hz": {"type": "integer", "minimum": 0},
+        "clock_max_hz": {"type": "integer", "minimum": 0},
+        "isa_extensions": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["operating_system", "environment", "threads_available", "dynamic_allocation_allowed"],
+      "properties": {
+        "operating_system": {"type": "string", "minLength": 1},
+        "environment": {"enum": ["bare_metal", "rtos", "linux", "windows", "other_os", "virtual_machine"]},
+        "threads_available": {"type": "integer", "minimum": 1},
+        "dynamic_allocation_allowed": {"type": "boolean"}
+      }
+    },
+    "memory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["available_ram_bytes", "maximum_code_size_bytes"],
+      "properties": {
+        "available_ram_bytes": {"type": "integer", "minimum": 1},
+        "maximum_code_size_bytes": {"type": "integer", "minimum": 1}
+      }
+    },
+    "crypto": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["library", "hardware_sha256", "hardware_aes_gcm"],
+      "properties": {
+        "library": {"type": "string", "minLength": 1},
+        "hardware_sha256": {"type": "boolean"},
+        "hardware_aes_gcm": {"type": "boolean"}
+      }
+    },
+    "sessions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["normal", "maximum"],
+      "properties": {
+        "normal": {"type": "integer", "minimum": 1},
+        "maximum": {"type": "integer", "minimum": 1}
+      }
+    },
+    "bus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "payload_bytes_per_frame",
+        "peak_frames_per_second",
+        "expected_doublepulse_packets_per_second",
+        "peak_doublepulse_packets_per_second",
+        "maximum_burst_packets"
+      ],
+      "properties": {
+        "type": {"type": "string", "minLength": 1},
+        "payload_bytes_per_frame": {"type": "integer", "minimum": 1},
+        "peak_frames_per_second": {"type": "number", "exclusiveMinimum": 0},
+        "expected_doublepulse_packets_per_second": {"type": "number", "minimum": 0},
+        "peak_doublepulse_packets_per_second": {"type": "number", "exclusiveMinimum": 0},
+        "maximum_burst_packets": {"type": "integer", "minimum": 1}
+      }
+    },
+    "latency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["maximum_acceptable_p99_us"],
+      "properties": {
+        "maximum_acceptable_p99_us": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "replay": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["window_size", "single_owner"],
+      "properties": {
+        "window_size": {"type": "integer", "minimum": 64},
+        "single_owner": {"type": "boolean"}
+      }
+    },
+    "required_capacity_margin": {"type": "number", "minimum": 1}
+  }
+}

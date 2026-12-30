@@ -1,21 +1,49 @@
-# DualSwitch
+# DualSwitch v6 · Round 66
 
-DualSwitch is a CPU based project for processing fixed size records. Its work focuses on cache behavior, predictable rejection paths, bounded memory use and practical throughput on commodity processors.
+DualSwitch is a user-space experiment in processing fixed-size authenticated records on a commodity CPU. The project began with a question. How much work can a desktop processor do before memory traffic, scheduling or the network stack takes over?
 
-This public snapshot documents the architecture and measurements of a private implementation. It does not contain a buildable source release. Code may be added later after a separate review of ownership, security and publication scope.
+[The story behind DualSwitch](docs/About_this_project.md) · [Hardware](docs/hardware.md) · [Measurements](docs/measurements.md) · [Build and test](BUILD_AND_TEST.md) · [Suomeksi](docs/ALOITA_FI.md)
 
-## What was measured
+**[v6.0.0](https://github.com/akefadel-lang/DualSwitch/releases/tag/v6.0.0) · [GNU GPL v3.0 only](LICENSE) · [Round 53 documentation](https://github.com/akefadel-lang/DualSwitch/tree/round-53-docs)**
 
-On an Intel Core i5-11400F with 12 logical threads, the accepted Round53 run measured 84.83 Gbit/s for the complete Batch32 receive path. The streaming prefilter measured 111.51 Gbit/s, and an isolated hot cache prefilter measured 126.89 Gbit/s. A period marks the decimal part throughout this repository: 126.89 Gbit/s is approximately 127 Gbit/s.
+Use an isolated test environment. This is an experimental implementation. Review the [security guidance](SECURITY.md) before testing.
 
-These figures describe in memory processing of 338 byte records using a wire equivalent calculation. No network interface or physical network path was involved.
+## What runs where
 
-The measurements, environment and limitations are in [benchmark results](docs/benchmark-results.md) and [benchmark methodology](docs/benchmark-methodology.md). [Architecture](docs/architecture.md) describes the system at a high level.
+A 338-byte record carries a 240-byte payload. The receiver checks two HMACs over a commitment, authenticates and decrypts with AES-256-GCM, then commits the sequence to the replay window. See the [packet contract](PROTOCOL.md) and [overflow lane](OVERFLOW_LANE.md).
 
-## Publication scope
+The C implementation includes a Linux UDP test bridge. Each worker pair handles a separate session. Round 66 adds optional fixed pacing with preset limits. The protocol runs in user space without a custom kernel module. The bridge still uses kernel UDP sockets, queues and scheduling. It only handles traffic sent to its sockets.
 
-This snapshot contains documentation and provenance only. It does not provide the private implementation, internal test corpus or complete raw benchmark logs. The [publication scope](docs/publication-scope.md) and [limitations](docs/limitations.md) explain what can and cannot be concluded from the published material.
+## Try a local exchange
 
-## Rights
+On Linux x86-64 with GCC, GNU Make, OpenSSL 3 development files and Python 3, run this from the repository root in a clean checkout.
 
-Copyright (c) 2026 Adel Akef. All rights reserved. The material is available for inspection under the terms in [LICENSE](LICENSE.md). No general permission to run, modify or redistribute the project is granted. This is not an open source release.
+```sh
+sh kaynnista.sh pika
+```
+
+The launcher builds a temporary copy and runs a five-second loopback test with two worker pairs. Check the sent and accepted counts, socket drops and final status. Logs under `tulokset/` can contain local paths. Keep them private.
+
+## Two different measurements
+
+| Test | Result | Scope |
+|---|---:|---|
+| Batch32 receive | 91.12 Gbit/s | Median of seven 5 s runs in memory, 12 vCPUs |
+| UDP bridge | 360,000 records/s | 216,000,000 accepted in one 600 s loopback run, six pairs |
+
+Neither test measured a physical network link. [Results and limitations](docs/measurements.md) include the RSS change seen during the Round 66 memory test.
+
+## Repository map
+
+| Location | Contents |
+|---|---|
+| [c](c/), [go](go/), [python](python/), [rust](rust/) | Implementations of the shared packet format. The accelerated benchmarks and UDP bridge are in C. |
+| [interop](interop/) | Golden packet and sender-by-receiver matrix |
+| [tests](tests/), [tools](tools/) | Regression tests, comparison scripts and historical experiments |
+| [standard_profiles](standard_profiles/), [target_profiles](target_profiles/) | Example CPU and deployment profiles |
+| [evidence](evidence/) | Selected numeric results with local paths removed from launcher summaries |
+
+Read [how to contribute](CONTRIBUTING.md) and [how to report a security issue](SECURITY.md) before sharing findings.
+## License
+
+Copyright © 2026 Adel Akef. DualSwitch is free software under the [GNU General Public License, version 3 only](LICENSE) (SPDX `GPL-3.0-only`). It is distributed without warranty to the extent permitted by applicable law. See the [notice](NOTICE.md) for scope and dependencies.
